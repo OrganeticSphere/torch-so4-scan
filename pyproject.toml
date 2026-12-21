@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torch-so4-scan"
+version = "0.1.1"
+description = "Hierarchical SRAM associative quaternion scan for 4D SO(4) and SU(2) selective state-space layers in PyTorch and Triton."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+keywords = [
+    "pytorch",
+    "triton",
+    "associative-scan",
+    "quaternion",
+    "so4",
+    "su2",
+    "state-space-models",
+    "group-word-problem",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "triton>=2.1; platform_system == 'Linux'",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
